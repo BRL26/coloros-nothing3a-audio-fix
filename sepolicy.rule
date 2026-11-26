@@ -1,0 +1,40 @@
+# ColorOS 17 Nothing Phone 3a - Audio Fix SELinux Policy
+# Fixes: ADSP firmware loading, audio HAL access, amplifier control
+
+# Allow ueventd to search firmware directory for ADSP firmware loading
+allow ueventd vendor_firmware_data_file:dir search;
+
+# Allow audio HAL (audioserver) to load firmware
+allow audioserver vendor_firmware_data_file:dir search;
+allow audioserver vendor_firmware_data_file:file { read open getattr };
+
+# Allow audio HAL to access ADSP/remoteproc
+allow audioserver adsp_device:chr_file { read write open ioctl };
+allow audioserver adsp_device:dir { search };
+
+# Allow adsprpcd (audio DSP RPC daemon) full access
+allow adsprpcd adsp_device:chr_file { read write open ioctl };
+allow adsprpcd adsp_device:dir { search };
+
+# Allow audio HAL to access TFA98xx amplifier (i2c)
+allow audioserver i2c_device:chr_file { read write open ioctl };
+allow audioserver i2c_device:dir { search };
+
+# Allow media_server (for audio policy) to access audio devices
+allow media_server audio_device:chr_file { read write open ioctl };
+
+# Allow init to set SELinux context on audio firmware
+allow init firmware_file:dir { search };
+
+# Allow vendor_init to load audio firmware
+allow vendor_init vendor_firmware_data_file:dir search;
+
+# Bluetooth audio - allow bluetooth daemon to access audio HAL
+allow bluetooth audioserver:binder { call transfer };
+allow bluetooth audio_device:chr_file { read write open };
+
+# Allow kernelsu/ksud to manage audio modules
+allow ksud kernel_module:system module_request;
+
+# Allow loading of audio kernel modules
+allow insmod kernel_module:system module_request;

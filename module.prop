@@ -1,0 +1,7 @@
+id=coloros-nothing3a-audio-fix
+name=ColorOS 17 Nothing Phone 3a Audio Fix
+version=3.0
+versionCode=3
+author=brl
+description=Persistent audio fix for ColorOS 17 on Nothing Phone 3a: TFA amp default=speaker, media pinned to phone speaker, SELinux firmware fix, DTBO patch for speakers/BT
+minKsuVersion=10950
